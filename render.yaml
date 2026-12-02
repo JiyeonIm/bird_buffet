@@ -1,0 +1,12 @@
+# Render Blueprint: 하나의 Web Service로 프론트(Vite 빌드)와 Socket.IO 서버를 함께 배포한다.
+services:
+  - type: web
+    name: bird-buffet
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: 22
